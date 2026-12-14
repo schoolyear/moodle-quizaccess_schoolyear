@@ -2,11 +2,31 @@
 <psalm
     errorLevel="4"
     resolveFromConfigFile="true"
+    findUnusedCode="false"
+    phpVersion="7.4"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns="https://getpsalm.org/schema/config"
     xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
 >
     <projectFiles>
         <directory name="." />
+        <ignoreFiles>
+            <directory name="tests" />
+        </ignoreFiles>
     </projectFiles>
+    <stubs>
+        <file name=".github/psalm/moodle.phpstub" />
+    </stubs>
+    <globals>
+        <var name="CFG" type="stdClass" />
+        <var name="DB" type="moodle_database" />
+        <var name="PAGE" type="moodle_page" />
+        <var name="USER" type="stdClass" />
+        <var name="plugin" type="stdClass" />
+        <var name="settings" type="admin_settingpage" />
+        <var name="hassiteconfig" type="bool" />
+    </globals>
+    <issueHandlers>
+        <MissingFile errorLevel="suppress" />
+    </issueHandlers>
 </psalm>

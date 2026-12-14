@@ -1,0 +1,464 @@
+<?php
+// Declarations of the Moodle core symbols this plugin uses. Read only by Psalm, never loaded by Moodle.
+// Psalm only checks what reaches a parameter that carries a @psalm-taint-sink line, so a new parameter
+// taking raw SQL, raw HTML or a URL needs one.
+
+namespace core {
+    abstract class persistent {
+        public function __construct($id = 0, ?\stdClass $record = null) {
+        }
+
+        final public function get($property) {
+        }
+
+        final public function create() {
+        }
+
+        public static function get_record(array $filters = [], int $strictness = IGNORE_MISSING) {
+        }
+    }
+
+    final class ip_utils {
+        public static function is_domain_in_allowed_list($domain, $alloweddomains) {
+        }
+    }
+
+    class notification {
+        public static function error($message) {
+        }
+    }
+
+    class uuid {
+        public static function generate() {
+        }
+    }
+}
+
+namespace core\session {
+    class manager {
+        public static function apply_concurrent_login_limit($userid, $sid = null) {
+        }
+
+        public static function is_loggedinas() {
+        }
+    }
+}
+
+namespace core\task {
+    abstract class scheduled_task {
+    }
+}
+
+namespace core_privacy\local\metadata {
+    class collection {
+        public function add_database_table($name, array $privacyfields, $summary = '') {
+        }
+
+        public function add_external_location_link($name, array $privacyfields, $summary = '') {
+        }
+    }
+
+    interface provider {
+    }
+}
+
+namespace core_privacy\local\request {
+    abstract class contextlist_base {
+        public function get_contexts(): array {
+        }
+    }
+
+    class contextlist extends contextlist_base {
+        /**
+         * @psalm-taint-sink sql $sql
+         */
+        public function add_from_sql(string $sql, array $params): contextlist {
+        }
+    }
+
+    class approved_contextlist extends contextlist_base {
+        public function get_user(): \stdClass {
+        }
+    }
+
+    abstract class userlist_base {
+        public function get_userids(): array {
+        }
+
+        public function get_context(): \context {
+        }
+    }
+
+    class userlist extends userlist_base {
+        /**
+         * @psalm-taint-sink sql $sql
+         */
+        public function add_from_sql(string $fieldname, string $sql, array $params): userlist {
+        }
+    }
+
+    class approved_userlist extends userlist_base {
+    }
+
+    interface core_userlist_provider {
+    }
+
+    interface content_writer {
+        public function export_data(array $subcontext, \stdClass $data): content_writer;
+    }
+
+    class transform {
+        public static function datetime($datetime) {
+        }
+    }
+
+    class writer {
+        public static function with_context(\context $context): content_writer {
+        }
+    }
+}
+
+namespace core_privacy\local\request\plugin {
+    interface provider {
+    }
+}
+
+namespace mod_quiz {
+    class quiz_settings {
+        public static function create(int $quizid, ?int $userid = null): self {
+        }
+
+        public function get_quiz() {
+        }
+    }
+}
+
+namespace tool_mfa {
+    class manager {
+        public static function set_pass_state(): void {
+        }
+
+        public static function is_ready(): bool {
+        }
+    }
+}
+
+namespace {
+    define('CONTEXT_MODULE', 70);
+    define('DAYSECS', 86400);
+    define('HOURSECS', 3600);
+    define('MATURITY_STABLE', 200);
+    define('MUST_EXIST', 2);
+    define('NULL_ALLOWED', true);
+    define('PARAM_ALPHA', 'alpha');
+    define('PARAM_ALPHANUM', 'alphanum');
+    define('PARAM_ALPHANUMEXT', 'alphanumext');
+    define('PARAM_INT', 'int');
+    define('PARAM_RAW', 'raw');
+    define('PARAM_TEXT', 'text');
+    define('SQL_PARAMS_NAMED', 1);
+    define('XMLDB_TYPE_INTEGER', 1);
+    define('XMLDB_TYPE_CHAR', 4);
+    define('XMLDB_KEY_PRIMARY', 1);
+    define('XMLDB_KEY_UNIQUE', 2);
+    define('XMLDB_KEY_FOREIGN', 3);
+    define('XMLDB_NOTNULL', true);
+    define('XMLDB_SEQUENCE', true);
+    define('XMLDB_INDEX_NOTUNIQUE', false);
+
+    /**
+     * @psalm-taint-source input
+     */
+    function required_param($parname, $type) {
+    }
+
+    function get_config($plugin, $name = null) {
+    }
+
+    function get_string($identifier, $component = '', $a = null, $lazyload = false) {
+    }
+
+    function require_login($courseorid = null, $autologinguest = true, $cm = null, $setwantsurltome = true, $preventredirect = false) {
+    }
+
+    function fullname($user, $override = false) {
+    }
+
+    function complete_user_login($user, array $extrauserinfo = []) {
+    }
+
+    function get_complete_user_data($field, $value, $mnethostid = null, $throwexception = false) {
+    }
+
+    function random_string($length = 15) {
+    }
+
+    /**
+     * @return never
+     * @psalm-taint-sink header $url
+     */
+    function redirect($url, $message = '', $delay = null, $messagetype = \core\output\notification::NOTIFY_INFO) {
+    }
+
+    function format_string($string, $striplinks = true, $options = null) {
+    }
+
+    function get_course_and_cm_from_cmid($cmorid, $modulename = '', $courseorid = 0, $userid = 0) {
+    }
+
+    function has_any_capability(array $capabilities, context $context, $user = null, $doanything = true) {
+    }
+
+    function require_capability($capability, context $context, $userid = null, $doanything = true,
+                                $errormessage = 'nopermissions', $stringfile = '') {
+    }
+
+    function isloggedin() {
+    }
+
+    function isguestuser($user = null) {
+    }
+
+    function sesskey() {
+    }
+
+    function require_sesskey() {
+    }
+
+    function get_coursemodule_from_id($modulename, $cmid, $courseid = 0, $sectionnum = false, $strictness = IGNORE_MISSING) {
+    }
+
+    function get_coursemodule_from_instance($modulename, $instance, $courseid = 0, $sectionnum = false, $strictness = IGNORE_MISSING) {
+    }
+
+    function upgrade_plugin_savepoint($result, $version, $type, $plugin, $allowabort = true) {
+    }
+
+    abstract class quiz_access_rule_base {
+        protected $quiz;
+
+        protected $quizobj;
+
+        protected $timenow;
+
+        public function __construct($quizobj, $timenow) {
+        }
+    }
+
+    /**
+     * @property-read int $contextlevel
+     * @property-read int $instanceid
+     */
+    abstract class context {
+        public function __get($name) {
+        }
+    }
+
+    class context_module extends context {
+        public static function instance($cmid, $strictness = MUST_EXIST) {
+        }
+    }
+
+    class context_system extends context {
+        public static function instance($instanceid = 0, $strictness = MUST_EXIST, $cache = true) {
+        }
+    }
+
+    class moodle_exception extends \Exception {
+        public function __construct($errorcode, $module = '', $link = '', $a = null, $debuginfo = null) {
+        }
+    }
+
+    class required_capability_exception extends moodle_exception {
+        public function __construct($context, $capability, $errormessage, $stringfile) {
+        }
+    }
+
+    class core_user {
+        public static function get_user($userid, $fields = '*', $strictness = IGNORE_MISSING) {
+        }
+
+        public static function require_active_user($user, $checksuspended = false, $checknologin = false) {
+        }
+    }
+
+    class moodle_url {
+        /**
+         * @psalm-taint-specialize
+         * @psalm-flow ($url) -> return
+         */
+        public function __construct($url, ?array $params = null, $anchor = null) {
+        }
+
+        /**
+         * @psalm-taint-specialize
+         * @psalm-flow ($this) -> return
+         */
+        public function out($escaped = true, ?array $overrideparams = null) {
+        }
+    }
+
+    class html_writer {
+        public static function start_tag($tagname, ?array $attributes = null) {
+        }
+
+        public static function end_tag($tagname) {
+        }
+
+        /**
+         * @psalm-taint-sink html $text
+         */
+        public static function link($url, $text, ?array $attributes = null) {
+        }
+    }
+
+    class moodle_page {
+        public function set_context($context) {
+        }
+
+        public function set_pagelayout($pagelayout) {
+        }
+
+        public function set_url($url, ?array $params = null) {
+        }
+    }
+
+    abstract class moodle_database {
+        public function get_in_or_equal($items, $type = SQL_PARAMS_QM, $prefix = 'param', $equal = true, $onemptyitems = false) {
+        }
+
+        public function get_manager() {
+        }
+
+        /**
+         * @psalm-taint-sink sql $sort
+         * @psalm-taint-sink sql $fields
+         */
+        public function get_records($table, ?array $conditions = null, $sort = '', $fields = '*', $limitfrom = 0, $limitnum = 0) {
+        }
+
+        abstract public function insert_record($table, $dataobject, $returnid = true, $bulk = false);
+
+        public function set_field($table, $newfield, $newvalue, ?array $conditions = null) {
+        }
+
+        /**
+         * @psalm-taint-sink sql $select
+         */
+        abstract public function set_field_select($table, $newfield, $newvalue, $select, ?array $params = null);
+
+        public function record_exists($table, array $conditions) {
+        }
+
+        public function delete_records($table, ?array $conditions = null) {
+        }
+
+        /**
+         * @psalm-taint-sink sql $select
+         */
+        abstract public function delete_records_select($table, $select, ?array $params = null);
+    }
+
+    class xmldb_table {
+        public function __construct($name) {
+        }
+
+        public function add_field($name, $type, $precision = null, $unsigned = null, $notnull = null, $sequence = null, $default = null, $previous = null) {
+        }
+
+        public function add_key($name, $type, $fields, $reftable = null, $reffields = null) {
+        }
+
+        public function add_index($name, $type, $fields, $hints = []) {
+        }
+    }
+
+    class curl {
+        public function __construct($settings = []) {
+        }
+
+        /**
+         * @psalm-taint-sink ssrf $url
+         */
+        public function patch($url, $params = '', $options = []) {
+        }
+
+        /**
+         * @psalm-taint-sink ssrf $url
+         */
+        public function post($url, $params = '', $options = []) {
+        }
+
+        /**
+         * @psalm-taint-sink ssrf $url
+         */
+        public function get($url, $params = [], $options = []) {
+        }
+
+        /**
+         * @psalm-taint-sink ssrf $url
+         */
+        public function put($url, $params = [], $options = []) {
+        }
+
+        public function get_info() {
+        }
+
+        public function get_errno() {
+        }
+    }
+
+    class HTML_QuickForm {
+        /**
+         * @psalm-variadic
+         */
+        function &createElement($elementType) {
+        }
+
+        /**
+         * @psalm-variadic
+         */
+        function &addElement($element) {
+        }
+
+        function &addGroup($elements, $name = null, $groupLabel = '', $separator = null, $appendName = true, $attributes = null) {
+        }
+    }
+
+    class HTML_QuickForm_DHTMLRulesTableless extends HTML_QuickForm {
+    }
+
+    class MoodleQuickForm extends HTML_QuickForm_DHTMLRulesTableless {
+        public function hideIf($elementname, $dependenton, $condition = 'notchecked', $value = '1') {
+        }
+    }
+
+    abstract class moodleform_mod {
+        public function get_current() {
+        }
+
+        public function get_instance() {
+        }
+
+        public function get_coursemodule() {
+        }
+    }
+
+    class mod_quiz_mod_form extends moodleform_mod {
+    }
+
+    class admin_settingpage {
+        public function add($setting) {
+        }
+    }
+
+    class admin_setting_configtext {
+        public function __construct($name, $visiblename, $description, $defaultsetting, $paramtype = PARAM_RAW, $size = null) {
+        }
+    }
+
+    class admin_setting_configselect {
+        public function __construct($name, $visiblename, $description, $defaultsetting, $choices) {
+        }
+    }
+}

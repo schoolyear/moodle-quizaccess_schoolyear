@@ -20,9 +20,12 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Psalm Security Scan
-        uses: docker://ghcr.io/psalm/psalm-security-scan
+        uses: docker://ghcr.io/psalm/psalm-security-scan:7.39.0
+        with:
+          args: --report-show-info=false
 
       - name: Import Security Analysis results into GitHub Security Code Scanning
+        if: ${{ !cancelled() }}
         uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: results.sarif
